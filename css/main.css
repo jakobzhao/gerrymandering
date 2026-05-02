@@ -398,6 +398,30 @@ html[lang^="zh"] .hero__scroll { letter-spacing: 0.3em; text-transform: none; }
   max-width: var(--measure);
   margin: 0 auto 3.5rem;
 }
+
+.act-illustration {
+  max-width: var(--measure-wide);
+  margin: 0 auto 2.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(68, 58, 50, 0.1);
+}
+.act-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.act-illustration figcaption {
+  margin: 0;
+  padding: 0.6rem 0.85rem 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--rule);
+}
+html[lang^="zh"] .act-illustration figcaption { font-family: var(--zh-sans); }
 .act__num {
   font-family: var(--sans);
   font-size: 0.72rem;
@@ -598,6 +622,7 @@ html[lang^="zh"] .btn { font-family: var(--zh-sans); }
   .site-header__lang { margin-left: auto; }
   .site-header__wordmark { display: none; }
   .hero { min-height: 80vh; padding-top: 4rem; }
+  .act-illustration { margin-bottom: 1.6rem; }
   .act { padding: 4rem var(--pad); }
   .back-to-top { right: 0.75rem; bottom: 0.75rem; }
 }
