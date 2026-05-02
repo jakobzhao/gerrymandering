@@ -400,7 +400,7 @@ html[lang^="zh"] .hero__scroll { letter-spacing: 0.3em; text-transform: none; }
 }
 
 .act-illustration {
-  max-width: var(--measure-wide);
+  max-width: min(30rem, 88vw);
   margin: 0 auto 2.25rem;
   background: var(--bg-card);
   border: 1px solid var(--rule);
@@ -412,6 +412,9 @@ html[lang^="zh"] .hero__scroll { letter-spacing: 0.3em; text-transform: none; }
   display: block;
   width: 100%;
   height: auto;
+  max-height: 26rem;
+  object-fit: contain;
+  background: #efe7d9;
 }
 .act-illustration figcaption {
   margin: 0;
@@ -622,7 +625,11 @@ html[lang^="zh"] .btn { font-family: var(--zh-sans); }
   .site-header__lang { margin-left: auto; }
   .site-header__wordmark { display: none; }
   .hero { min-height: 80vh; padding-top: 4rem; }
-  .act-illustration { margin-bottom: 1.6rem; }
+  .act-illustration {
+    max-width: 82vw;
+    margin-bottom: 1.6rem;
+  }
+  .act-illustration img { max-height: 19rem; }
   .act { padding: 4rem var(--pad); }
   .back-to-top { right: 0.75rem; bottom: 0.75rem; }
 }
