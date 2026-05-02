@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/modules.css" />
 
   <script src="https://d3js.org/d3.v7.min.js" defer></script>
+  <script src="https://unpkg.com/topojson-client@3" defer></script>
   <script type="module" src="js/main.js" defer></script>
 
   <!-- Google Analytics (matches hgis.uw.edu) -->
@@ -28,6 +29,8 @@
   </script>
 </head>
 <body>
+
+<a href="#act-1" class="skip-link" data-i18n="ui.skip">Skip to first section</a>
 
 <!-- ============================================================ -->
 <!-- HEADER                                                       -->
@@ -46,7 +49,15 @@
       </span>
     </a>
 
-    <nav class="site-header__nav">
+    <button
+      type="button"
+      class="site-header__menu-btn"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      data-i18n="nav.menu"
+    >Sections</button>
+
+    <nav class="site-header__nav" id="primary-nav" aria-label="Section navigation">
       <a href="#act-1" data-i18n="nav.salamander">Salamander</a>
       <a href="#act-2" data-i18n="nav.stealth">Stealth</a>
       <a href="#act-3" data-i18n="nav.midterm">Mid-Decade</a>
@@ -63,6 +74,9 @@
     </div>
   </div>
   <div class="site-header__rule"></div>
+  <div class="reading-progress" aria-hidden="true">
+    <span class="reading-progress__bar"></span>
+  </div>
 </header>
 
 <!-- ============================================================ -->
@@ -75,7 +89,7 @@
     <p class="hero__sub" data-i18n="hero.sub1"></p>
     <p class="hero__sub" data-i18n="hero.sub2"></p>
     <p class="hero__cite" data-i18n="hero.cite"></p>
-    <p class="hero__scroll" data-i18n="hero.scroll">scroll &darr;</p>
+    <a class="hero__scroll" href="#act-1" data-i18n="hero.scroll">scroll &darr;</a>
   </div>
 </section>
 
@@ -205,6 +219,8 @@
     <p class="site-footer__caveat" data-i18n="footer.caveat"></p>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" data-i18n="ui.top">Back to top</button>
 
 </body>
 </html>

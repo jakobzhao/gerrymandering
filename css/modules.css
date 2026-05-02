@@ -209,13 +209,25 @@ html[lang^="zh"] .pack-crack__verdict { font-family: var(--zh); font-style: norm
   stroke: var(--bg-card);
   stroke-width: 0.75;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition: opacity 0.15s ease, stroke-width 0.15s ease;
 }
 .mm-state--inactive { opacity: 0.18; cursor: default; }
 .mm-state:hover { opacity: 0.85; }
 .mm-state--selected {
   stroke: var(--ink);
   stroke-width: 1.5;
+}
+.mm-state-border {
+  fill: none;
+  stroke: rgba(44, 40, 35, 0.32);
+  stroke-width: 0.6;
+  pointer-events: none;
+}
+.mm-nation-border {
+  fill: none;
+  stroke: rgba(44, 40, 35, 0.52);
+  stroke-width: 1;
+  pointer-events: none;
 }
 .midterm-map__detail {
   background: var(--bg-card);

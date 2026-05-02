@@ -18,6 +18,7 @@ export const STRINGS = {
     "nav.courts":     "Courts",
     "nav.paradox":    "Paradox",
     "nav.redesign":   "Redesign",
+    "nav.menu":      "Sections",
     "header.brand":   "Lines That Bind",
     "header.lab":     "Humanistic GIS Laboratory",
 
@@ -28,6 +29,12 @@ export const STRINGS = {
     "hero.sub2":      "This is a visual essay about what gerrymandering does, why even mathematicians are not sure how to stop it, and what an alternative might look like.",
     "hero.cite":      "After Emily Riehl, &ldquo;To defeat gerrymandering, we must go back to the drawing board,&rdquo; <em>Science</em> 392(6797), 30 April 2026.",
     "hero.scroll":    "scroll &darr;",
+
+    // UI helpers
+    "ui.skip":        "Skip to first section",
+    "ui.top":         "Back to top",
+    "ui.menu.open":   "Open section menu",
+    "ui.menu.close":  "Close section menu",
 
     // Act 1 — Salamander
     "act1.num":       "Act 1",
@@ -168,6 +175,7 @@ export const STRINGS = {
     "nav.courts":     "法院",
     "nav.paradox":    "悖论",
     "nav.redesign":   "重设计",
+    "nav.menu":       "目录",
     "header.brand":   "画地为牢",
     "header.lab":     "人文主义GIS实验室",
 
@@ -177,6 +185,11 @@ export const STRINGS = {
     "hero.sub2":      "选区操纵 (gerrymandering) 究竟做了什么？为何连数学家也难以阻止？它的替代方案，又可能是什么样？",
     "hero.cite":      "据 Emily Riehl 〈要击败选区操纵，我们必须回到绘图板〉，<em>Science</em> 392(6797)，2026 年 4 月 30 日。",
     "hero.scroll":    "下滑 &darr;",
+
+    "ui.skip":        "跳到第一节",
+    "ui.top":         "回到顶部",
+    "ui.menu.open":   "展开章节目录",
+    "ui.menu.close":  "收起章节目录",
 
     "act1.num":       "第一幕",
     "act1.title":     "蝾螈，与它的后代",

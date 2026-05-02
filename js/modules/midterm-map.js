@@ -13,6 +13,20 @@ const STATUS = {
   inactive:      { color: "#dfdcd2", labelKey: "" },
 };
 
+const FIPS_TO_AB = {
+  "01": "AL", "02": "AK", "04": "AZ", "05": "AR", "06": "CA",
+  "08": "CO", "09": "CT", "10": "DE", "11": "DC", "12": "FL",
+  "13": "GA", "15": "HI", "16": "ID", "17": "IL", "18": "IN",
+  "19": "IA", "20": "KS", "21": "KY", "22": "LA", "23": "ME",
+  "24": "MD", "25": "MA", "26": "MI", "27": "MN", "28": "MS",
+  "29": "MO", "30": "MT", "31": "NE", "32": "NV", "33": "NH",
+  "34": "NJ", "35": "NM", "36": "NY", "37": "NC", "38": "ND",
+  "39": "OH", "40": "OK", "41": "OR", "42": "PA", "44": "RI",
+  "45": "SC", "46": "SD", "47": "TN", "48": "TX", "49": "UT",
+  "50": "VT", "51": "VA", "53": "WA", "54": "WV", "55": "WI",
+  "56": "WY",
+};
+
 // Bilingual state metadata. Where ZH is null, EN is used as fallback.
 const STATES = [
   { ab: "AK", name: { en: "Alaska",         zh: "阿拉斯加" },           col: 0, row: 6, status: "inactive" },
@@ -146,8 +160,9 @@ export function initMidtermMap(rootSelector) {
   if (!root) return;
 
   let selectedAb = null;
+  const byAb = new Map(STATES.map(s => [s.ab, s]));
 
-  function build() {
+  async function build() {
     const lang = getLang();
     root.innerHTML = `
       <div class="midterm-map__legend">
@@ -160,7 +175,7 @@ export function initMidtermMap(rootSelector) {
       </div>
       <div class="midterm-map__container">
         <div class="midterm-map__svg">
-          <svg viewBox="0 0 720 480" role="img"></svg>
+          <svg viewBox="0 0 960 600" role="img" aria-label="United States map of mid-decade redistricting status"></svg>
         </div>
         <aside class="midterm-map__detail" id="mm-detail">
           <p style="font-family:inherit;font-size:0.88rem;color:var(--ink-faint);margin:0;line-height:1.65">
@@ -171,42 +186,96 @@ export function initMidtermMap(rootSelector) {
     `;
 
     const svg = d3.select(root).select("svg");
-    const tileW = 56, tileH = 50, pad = 4;
-    const cols = d3.max(STATES, s => s.col) + 1;
-    const offsetX = (720 - cols * (tileW + pad)) / 2;
-    const offsetY = 20;
+    try {
+      const us = await d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json");
+      if (!us || !window.topojson) throw new Error("TopoJSON unavailable");
 
-    STATES.forEach(s => {
-      const x = offsetX + s.col * (tileW + pad);
-      const y = offsetY + s.row * (tileH + pad);
-      const status = STATUS[s.status];
-      const isActive = s.status !== "inactive";
+      const features = window.topojson.feature(us, us.objects.states).features;
+      const projection = d3.geoAlbersUsa();
+      projection.fitExtent([[16, 16], [944, 584]], { type: "FeatureCollection", features });
+      const path = d3.geoPath(projection);
 
-      const g = svg.append("g").attr("transform", `translate(${x},${y})`);
+      const stateBorders = window.topojson.mesh(us, us.objects.states, (a, b) => a !== b);
+      const nationBorder = window.topojson.mesh(us, us.objects.nation);
 
-      g.append("rect")
-        .attr("width", tileW).attr("height", tileH)
-        .attr("fill", status.color)
-        .attr("class", "mm-state" + (isActive ? "" : " mm-state--inactive") +
-                       (selectedAb === s.ab ? " mm-state--selected" : ""))
-        .attr("data-ab", s.ab);
+      const stateLayer = svg.append("g").attr("class", "mm-states");
 
-      g.append("text")
-        .attr("x", tileW / 2).attr("y", tileH / 2 + 5)
-        .attr("text-anchor", "middle")
+      stateLayer.selectAll("path")
+        .data(features)
+        .join("path")
+        .attr("d", path)
+        .attr("data-ab", (d) => {
+          const fips = String(d.id).padStart(2, "0");
+          return FIPS_TO_AB[fips] || "";
+        })
+        .attr("class", (d) => {
+          const fips = String(d.id).padStart(2, "0");
+          const ab = FIPS_TO_AB[fips];
+          const s = ab ? byAb.get(ab) : null;
+          const isActive = s && s.status !== "inactive";
+          const isSelected = s && selectedAb === s.ab;
+          return "mm-state" + (isActive ? "" : " mm-state--inactive") + (isSelected ? " mm-state--selected" : "");
+        })
+        .attr("fill", (d) => {
+          const fips = String(d.id).padStart(2, "0");
+          const ab = FIPS_TO_AB[fips];
+          const s = ab ? byAb.get(ab) : null;
+          const status = s ? STATUS[s.status] : STATUS.inactive;
+          return status.color;
+        })
+        .attr("tabindex", (d) => {
+          const fips = String(d.id).padStart(2, "0");
+          const ab = FIPS_TO_AB[fips];
+          const s = ab ? byAb.get(ab) : null;
+          return s && s.status !== "inactive" ? 0 : null;
+        })
+        .on("mouseenter", (event, d) => {
+          const fips = String(d.id).padStart(2, "0");
+          const ab = FIPS_TO_AB[fips];
+          const s = ab ? byAb.get(ab) : null;
+          if (s && s.status !== "inactive") showDetail(s);
+        })
+        .on("focus", (event, d) => {
+          const fips = String(d.id).padStart(2, "0");
+          const ab = FIPS_TO_AB[fips];
+          const s = ab ? byAb.get(ab) : null;
+          if (s && s.status !== "inactive") showDetail(s);
+        })
+        .on("click", (event, d) => {
+          const fips = String(d.id).padStart(2, "0");
+          const ab = FIPS_TO_AB[fips];
+          const s = ab ? byAb.get(ab) : null;
+          if (s && s.status !== "inactive") showDetail(s);
+        })
+        .append("title")
+        .text((d) => {
+          const fips = String(d.id).padStart(2, "0");
+          const ab = FIPS_TO_AB[fips];
+          const s = ab ? byAb.get(ab) : null;
+          if (!s) return "";
+          const label = s.status === "inactive" ? "" : t(STATUS[s.status].labelKey);
+          return `${(s.name && s.name[lang]) || s.name.en}${label ? ` · ${label}` : ""}`;
+        });
+
+      svg.append("path")
+        .datum(stateBorders)
+        .attr("class", "mm-state-border")
+        .attr("d", path);
+
+      svg.append("path")
+        .datum(nationBorder)
+        .attr("class", "mm-nation-border")
+        .attr("d", path);
+    } catch (err) {
+      console.error("Failed to render geographic map:", err);
+      svg.append("text")
+        .attr("x", 40)
+        .attr("y", 48)
+        .attr("fill", "#6c6358")
         .attr("font-family", "Inter, sans-serif")
-        .attr("font-size", 12)
-        .attr("font-weight", 600)
-        .attr("fill", isActive ? "#f5efe2" : "#98907f")
-        .attr("pointer-events", "none")
-        .text(s.ab);
-
-      if (isActive) {
-        g.style("cursor", "pointer")
-          .on("mouseenter focus", () => showDetail(s))
-          .on("click", () => showDetail(s));
-      }
-    });
+        .attr("font-size", 14)
+        .text("Map failed to load.");
+    }
 
     if (selectedAb) {
       const s = STATES.find(s => s.ab === selectedAb);
