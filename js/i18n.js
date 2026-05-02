@@ -145,7 +145,7 @@ export const STRINGS = {
     "rcv.summary.major":   "<strong>{list}.</strong> At these support levels, only the major parties cross the threshold. Push a minor party above {pct}% to see them break through.",
 
     // Footer
-    "footer.credit":   "A visual essay by the Humanistic GIS Lab, University of Washington.",
+    "footer.credit":   "A visual essay by the <a href=\"https://hgis.uw.edu/\" target=\"_blank\" rel=\"noopener\">Humanistic GIS Lab</a>, University of Washington.",
     "footer.sources":  "<strong>Primary source:</strong> Emily Riehl, &ldquo;To defeat gerrymandering, we must go back to the drawing board,&rdquo; <em>Science</em> 392(6797), 30 April 2026, doi:10.1126/science.aeg4298.<br/><strong>Mid-decade redistricting tracker:</strong> Voting Rights Lab, &ldquo;An Emerging Trend: Mid-Decade Redistricting,&rdquo; 24 April 2026.<br/><strong>MCMC ensembles:</strong> Duke Quantifying Gerrymandering Project (North Carolina, 2012/2016).<br/><strong>Election returns:</strong> MIT Election Data and Science Lab.<br/><strong>Boundaries:</strong> U.S. Census TIGER/Line 2024.",
     "footer.caveat":   "Every estimate on this page is a model, not a forecast. Numbers are bracketed by assumptions; see source code for details.",
 
@@ -158,7 +158,7 @@ export const STRINGS = {
   // 中文版本（自然中文，非机器翻译）
   // ----------------------------------------------------------
   zh: {
-    "doc.title":      "划区之线 — 选区操纵与 2026 年中期选举",
+    "doc.title":      "画地为牢 — 选区操纵与 2026 年中期选举",
     "doc.html-lang":  "zh",
 
     "nav.salamander": "蝾螈",
@@ -168,13 +168,13 @@ export const STRINGS = {
     "nav.courts":     "法院",
     "nav.paradox":    "悖论",
     "nav.redesign":   "重设计",
-    "header.brand":   "划区之线",
-    "header.lab":     "人本 GIS 实验室",
+    "header.brand":   "画地为牢",
+    "header.lab":     "人文主义GIS实验室",
 
-    "hero.kicker":    "可视化叙事 &middot; 2026 年 5 月",
-    "hero.title":     "划<br/><em>区</em><br/>之线",
+    "hero.kicker":    "2026 年中期选举观察 &middot; 5 月",
+    "hero.title":     "画地<br/><em>为牢</em>",
     "hero.sub1":      "在本应平稳过渡的十年中段，美国已有五个州重新划定了国会选区，另有十二个州在讨论是否跟进。2026 年中期选举的胜负，将取决于一年前还不存在的政治版图。",
-    "hero.sub2":      "这是一篇可视化叙事：选区操纵 (gerrymandering) 究竟做了什么、为何连数学家也难以阻止它、以及它的替代方案可能是什么样子。",
+    "hero.sub2":      "选区操纵 (gerrymandering) 究竟做了什么？为何连数学家也难以阻止？它的替代方案，又可能是什么样？",
     "hero.cite":      "据 Emily Riehl 〈要击败选区操纵，我们必须回到绘图板〉，<em>Science</em> 392(6797)，2026 年 4 月 30 日。",
     "hero.scroll":    "下滑 &darr;",
 
@@ -284,7 +284,7 @@ export const STRINGS = {
     "rcv.summary.minor":   "<strong>{list}。</strong>有第三方党派赢得席位：{minor}。",
     "rcv.summary.major":   "<strong>{list}。</strong>在当前的支持率下，只有两大党跨过了门槛。把任意一个小党推到 {pct}% 以上，就能看到他们突围。",
 
-    "footer.credit":   "由华盛顿大学人本 GIS 实验室 (Humanistic GIS Lab) 制作的可视化叙事。",
+    "footer.credit":   "由华盛顿大学<a href=\"https://hgis.uw.edu/\" target=\"_blank\" rel=\"noopener\">人文主义GIS实验室</a>出品。",
     "footer.sources":  "<strong>主要参考文献：</strong>Emily Riehl 〈要击败选区操纵，我们必须回到绘图板〉，<em>Science</em> 392(6797)，2026 年 4 月 30 日，doi:10.1126/science.aeg4298。<br/><strong>中期重划追踪：</strong>Voting Rights Lab〈一种新趋势：十年中段的选区重划〉，2026 年 4 月 24 日。<br/><strong>MCMC 集合数据：</strong>杜克大学量化选区操纵项目（北卡罗来纳，2012 / 2016）。<br/><strong>选举数据：</strong>MIT 选举数据科学实验室。<br/><strong>边界数据：</strong>美国人口普查局 TIGER/Line 2024。",
     "footer.caveat":   "本页所有数字都是模型的产物，而非预测。每一项估算都附带前提条件——具体可见源代码。",
 
