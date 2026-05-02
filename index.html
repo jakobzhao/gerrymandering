@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="doc.title" data-i18n-attr="textContent">Lines That Bind &mdash; Gerrymandering &amp; the 2026 Midterms</title>
-  <meta name="description" content="A visual essay on partisan redistricting, mid-decade map-drawing, and the case for a different voting system. Inspired by Emily Riehl, Science 392 (2026)." />
+  <title data-i18n="doc.title" data-i18n-attr="textContent">Lines That Bind &mdash; Gerrymandering &amp; the 2026
+    Midterms</title>
+  <meta name="description"
+    content="A visual essay on partisan redistricting, mid-decade map-drawing, and the case for a different voting system. Inspired by Emily Riehl, Science 392 (2026)." />
 
   <link rel="icon" type="image/png" href="assets/hgis-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap"
+    rel="stylesheet" />
 
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/modules.css" />
@@ -23,204 +28,206 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-149RBMTCB4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); }
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-149RBMTCB4', { anonymize_ip: true });
   </script>
 </head>
+
 <body>
 
-<a href="#act-1" class="skip-link" data-i18n="ui.skip">Skip to first section</a>
+  <a href="#act-1" class="skip-link" data-i18n="ui.skip">Skip to first section</a>
 
-<!-- ============================================================ -->
-<!-- HEADER                                                       -->
-<!-- ============================================================ -->
-<header class="site-header">
-  <div class="site-header__inner">
-    <a href="https://hgis.uw.edu/" target="_blank" rel="noopener" class="site-header__brand" aria-label="Humanistic GIS Laboratory home">
-      <svg class="site-header__logo" viewBox="160 555 325 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
-        <path class="brand-bar brand-bar-humanistic" d="M299.2,565.6L175,791.6l22.8,41l103-186.7l57.5,105.9h45.5L299.2,565.6z" />
-        <path class="brand-bar brand-bar-geoai"      d="M300.8,645.9l22.7,41.8l-58.4,103.9l205.9,0.1l-21.7,42l-251.5-1.2L300.8,645.9z" />
-        <path class="brand-bar brand-bar-fake"       d="M299.2,565.6l104.5,186.1l-116.2,0.1l-22.3,39.8l205.8,0L345.5,565.5L299.2,565.6z" />
-      </svg>
-      <span class="site-header__wordmark">
-        <span class="site-header__title" data-i18n="header.brand">Lines That Bind</span>
-        <span class="site-header__lab" data-i18n="header.lab">Humanistic GIS Laboratory</span>
-      </span>
-    </a>
+  <!-- ============================================================ -->
+  <!-- HEADER                                                       -->
+  <!-- ============================================================ -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="https://hgis.uw.edu/" target="_blank" rel="noopener" class="site-header__brand"
+        aria-label="Humanistic GIS Laboratory home">
+        <svg class="site-header__logo" viewBox="160 555 325 290" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-hidden="true">
+          <path class="brand-bar brand-bar-humanistic"
+            d="M299.2,565.6L175,791.6l22.8,41l103-186.7l57.5,105.9h45.5L299.2,565.6z" />
+          <path class="brand-bar brand-bar-geoai"
+            d="M300.8,645.9l22.7,41.8l-58.4,103.9l205.9,0.1l-21.7,42l-251.5-1.2L300.8,645.9z" />
+          <path class="brand-bar brand-bar-fake"
+            d="M299.2,565.6l104.5,186.1l-116.2,0.1l-22.3,39.8l205.8,0L345.5,565.5L299.2,565.6z" />
+        </svg>
+        <span class="site-header__wordmark">
+          <span class="site-header__title" data-i18n="header.brand">Lines That Bind</span>
+          <span class="site-header__lab" data-i18n="header.lab">Humanistic GIS Laboratory</span>
+        </span>
+      </a>
 
-    <button
-      type="button"
-      class="site-header__menu-btn"
-      aria-expanded="false"
-      aria-controls="primary-nav"
-      data-i18n="nav.menu"
-    >Sections</button>
+      <button type="button" class="site-header__menu-btn" aria-expanded="false" aria-controls="primary-nav"
+        data-i18n="nav.menu">Sections</button>
 
-    <nav class="site-header__nav" id="primary-nav" aria-label="Section navigation">
-      <a href="#act-1" data-i18n="nav.salamander">Salamander</a>
-      <a href="#act-2" data-i18n="nav.stealth">Stealth</a>
-      <a href="#act-3" data-i18n="nav.midterm">Mid-Decade</a>
-      <a href="#act-4" data-i18n="nav.math">Math</a>
-      <a href="#act-5" data-i18n="nav.courts">Courts</a>
-      <a href="#act-6" data-i18n="nav.paradox">Paradox</a>
-      <a href="#act-7" data-i18n="nav.redesign">Redesign</a>
-    </nav>
+      <nav class="site-header__nav" id="primary-nav" aria-label="Section navigation">
+        <a href="#act-1" data-i18n="nav.salamander">Salamander</a>
+        <a href="#act-2" data-i18n="nav.stealth">Stealth</a>
+        <a href="#act-3" data-i18n="nav.midterm">Mid-Decade</a>
+        <a href="#act-4" data-i18n="nav.math">Math</a>
+        <a href="#act-5" data-i18n="nav.courts">Courts</a>
+        <a href="#act-6" data-i18n="nav.paradox">Paradox</a>
+        <a href="#act-7" data-i18n="nav.redesign">Redesign</a>
+      </nav>
 
-    <div class="site-header__lang" role="group" aria-label="Language toggle">
-      <button type="button" data-lang="en" class="is-active">EN</button>
-      <span class="site-header__lang-sep">/</span>
-      <button type="button" data-lang="zh">中文</button>
+      <div class="site-header__lang" role="group" aria-label="Language toggle">
+        <button type="button" data-lang="en" class="is-active">EN</button>
+        <span class="site-header__lang-sep">/</span>
+        <button type="button" data-lang="zh">中文</button>
+      </div>
     </div>
-  </div>
-  <div class="site-header__rule"></div>
-  <div class="reading-progress" aria-hidden="true">
-    <span class="reading-progress__bar"></span>
-  </div>
-</header>
+    <div class="site-header__rule"></div>
+    <div class="reading-progress" aria-hidden="true">
+      <span class="reading-progress__bar"></span>
+    </div>
+  </header>
 
-<!-- ============================================================ -->
-<!-- HERO                                                         -->
-<!-- ============================================================ -->
-<section class="hero">
-  <div class="hero__inner">
-    <p class="hero__kicker" data-i18n="hero.kicker">A visual essay &middot; May 2026</p>
-    <h1 class="hero__title" data-i18n="hero.title">Lines<br/><em>That</em><br/>Bind</h1>
-    <p class="hero__sub" data-i18n="hero.sub1"></p>
-    <p class="hero__sub" data-i18n="hero.sub2"></p>
-    <p class="hero__cite" data-i18n="hero.cite"></p>
-    <a class="hero__scroll" href="#act-1" data-i18n="hero.scroll">scroll &darr;</a>
-  </div>
-</section>
+  <!-- ============================================================ -->
+  <!-- HERO                                                         -->
+  <!-- ============================================================ -->
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="hero__kicker" data-i18n="hero.kicker">A visual essay &middot; May 2026</p>
+      <h1 class="hero__title" data-i18n="hero.title">Lines<br /><em>That</em><br />Bind</h1>
+      <p class="hero__sub" data-i18n="hero.sub1"></p>
+      <p class="hero__sub" data-i18n="hero.sub2"></p>
+      <p class="hero__cite" data-i18n="hero.cite"></p>
+      <a class="hero__scroll" href="#act-1" data-i18n="hero.scroll">scroll &darr;</a>
+    </div>
+  </section>
 
-<!-- ============================================================ -->
-<!-- ACT 1                                                        -->
-<!-- ============================================================ -->
-<section class="act" id="act-1">
-  <div class="act__intro">
-    <p class="act__num" data-i18n="act1.num">Act 1</p>
-    <h2 class="act__title" data-i18n="act1.title"></h2>
-    <p class="act__lede" data-i18n="act1.lede"></p>
-  </div>
-  <div class="shapes-gallery" id="shapes-gallery"></div>
-  <div class="act__caption" data-i18n="act1.caption"></div>
-</section>
+  <!-- ============================================================ -->
+  <!-- ACT 1                                                        -->
+  <!-- ============================================================ -->
+  <section class="act" id="act-1">
+    <div class="act__intro">
+      <p class="act__num" data-i18n="act1.num">Act 1</p>
+      <h2 class="act__title" data-i18n="act1.title"></h2>
+      <p class="act__lede" data-i18n="act1.lede"></p>
+    </div>
+    <div class="shapes-gallery" id="shapes-gallery"></div>
+    <div class="act__caption" data-i18n="act1.caption"></div>
+  </section>
 
-<!-- ============================================================ -->
-<!-- ACT 2                                                        -->
-<!-- ============================================================ -->
-<section class="act" id="act-2">
-  <div class="act__intro">
-    <p class="act__num" data-i18n="act2.num">Act 2</p>
-    <h2 class="act__title" data-i18n="act2.title"></h2>
-    <p class="act__lede" data-i18n="act2.lede1"></p>
-    <p class="act__lede" data-i18n="act2.lede2"></p>
-  </div>
-  <div class="pack-crack" id="pack-crack"></div>
-  <div class="act__caption" data-i18n="act2.caption"></div>
-</section>
+  <!-- ============================================================ -->
+  <!-- ACT 2                                                        -->
+  <!-- ============================================================ -->
+  <section class="act" id="act-2">
+    <div class="act__intro">
+      <p class="act__num" data-i18n="act2.num">Act 2</p>
+      <h2 class="act__title" data-i18n="act2.title"></h2>
+      <p class="act__lede" data-i18n="act2.lede1"></p>
+      <p class="act__lede" data-i18n="act2.lede2"></p>
+    </div>
+    <div class="pack-crack" id="pack-crack"></div>
+    <div class="act__caption" data-i18n="act2.caption"></div>
+  </section>
 
-<!-- ============================================================ -->
-<!-- ACT 3                                                        -->
-<!-- ============================================================ -->
-<section class="act" id="act-3">
-  <div class="act__intro">
-    <p class="act__num" data-i18n="act3.num">Act 3</p>
-    <h2 class="act__title" data-i18n="act3.title"></h2>
-    <p class="act__lede" data-i18n="act3.lede"></p>
-  </div>
-  <div class="midterm-map" id="midterm-map"></div>
-  <div class="act__caption" data-i18n="act3.caption"></div>
-</section>
+  <!-- ============================================================ -->
+  <!-- ACT 3                                                        -->
+  <!-- ============================================================ -->
+  <section class="act" id="act-3">
+    <div class="act__intro">
+      <p class="act__num" data-i18n="act3.num">Act 3</p>
+      <h2 class="act__title" data-i18n="act3.title"></h2>
+      <p class="act__lede" data-i18n="act3.lede"></p>
+    </div>
+    <div class="midterm-map" id="midterm-map"></div>
+    <div class="act__caption" data-i18n="act3.caption"></div>
+  </section>
 
-<!-- ============================================================ -->
-<!-- ACT 4                                                        -->
-<!-- ============================================================ -->
-<section class="act" id="act-4">
-  <div class="act__intro">
-    <p class="act__num" data-i18n="act4.num">Act 4</p>
-    <h2 class="act__title" data-i18n="act4.title"></h2>
-    <p class="act__lede" data-i18n="act4.lede"></p>
-  </div>
-  <div class="math-steps">
-    <article class="math-step">
-      <h3 data-i18n="math.s1.title"></h3>
-      <p data-i18n="math.s1.body"></p>
-      <div class="math-step__viz" id="viz-compactness"></div>
-    </article>
-    <article class="math-step">
-      <h3 data-i18n="math.s2.title"></h3>
-      <p data-i18n="math.s2.body"></p>
-      <div class="math-step__viz" id="viz-efficiency"></div>
-    </article>
-    <article class="math-step">
-      <h3 data-i18n="math.s3.title"></h3>
-      <p data-i18n="math.s3.body"></p>
-      <div class="math-step__viz" id="viz-mcmc"></div>
-    </article>
-  </div>
-  <div class="act__caption" data-i18n="act4.caption"></div>
-</section>
+  <!-- ============================================================ -->
+  <!-- ACT 4                                                        -->
+  <!-- ============================================================ -->
+  <section class="act" id="act-4">
+    <div class="act__intro">
+      <p class="act__num" data-i18n="act4.num">Act 4</p>
+      <h2 class="act__title" data-i18n="act4.title"></h2>
+      <p class="act__lede" data-i18n="act4.lede"></p>
+    </div>
+    <div class="math-steps">
+      <article class="math-step">
+        <h3 data-i18n="math.s1.title"></h3>
+        <p data-i18n="math.s1.body"></p>
+        <div class="math-step__viz" id="viz-compactness"></div>
+      </article>
+      <article class="math-step">
+        <h3 data-i18n="math.s2.title"></h3>
+        <p data-i18n="math.s2.body"></p>
+        <div class="math-step__viz" id="viz-efficiency"></div>
+      </article>
+      <article class="math-step">
+        <h3 data-i18n="math.s3.title"></h3>
+        <p data-i18n="math.s3.body"></p>
+        <div class="math-step__viz" id="viz-mcmc"></div>
+      </article>
+    </div>
+    <div class="act__caption" data-i18n="act4.caption"></div>
+  </section>
 
-<!-- ============================================================ -->
-<!-- ACT 5                                                        -->
-<!-- ============================================================ -->
-<section class="act" id="act-5">
-  <div class="act__intro">
-    <p class="act__num" data-i18n="act5.num">Act 5</p>
-    <h2 class="act__title" data-i18n="act5.title"></h2>
-    <p class="act__lede" data-i18n="act5.lede"></p>
-  </div>
-  <div class="court-timeline" id="court-timeline"></div>
-  <div class="act__caption" data-i18n="act5.caption"></div>
-</section>
+  <!-- ============================================================ -->
+  <!-- ACT 5                                                        -->
+  <!-- ============================================================ -->
+  <section class="act" id="act-5">
+    <div class="act__intro">
+      <p class="act__num" data-i18n="act5.num">Act 5</p>
+      <h2 class="act__title" data-i18n="act5.title"></h2>
+      <p class="act__lede" data-i18n="act5.lede"></p>
+    </div>
+    <div class="court-timeline" id="court-timeline"></div>
+    <div class="act__caption" data-i18n="act5.caption"></div>
+  </section>
 
-<!-- ============================================================ -->
-<!-- ACT 6                                                        -->
-<!-- ============================================================ -->
-<section class="act act--pivot" id="act-6">
-  <div class="act__intro">
-    <p class="act__num" data-i18n="act6.num">Act 6 &middot; The pivot</p>
-    <h2 class="act__title" data-i18n="act6.title"></h2>
-    <p class="act__lede" data-i18n="act6.lede"></p>
-  </div>
-  <div class="ma-paradox" id="ma-paradox"></div>
-  <div class="act__caption" data-i18n="act6.caption"></div>
-</section>
+  <!-- ============================================================ -->
+  <!-- ACT 6                                                        -->
+  <!-- ============================================================ -->
+  <section class="act act--pivot" id="act-6">
+    <div class="act__intro">
+      <p class="act__num" data-i18n="act6.num">Act 6 &middot; The pivot</p>
+      <h2 class="act__title" data-i18n="act6.title"></h2>
+      <p class="act__lede" data-i18n="act6.lede"></p>
+    </div>
+    <div class="ma-paradox" id="ma-paradox"></div>
+    <div class="act__caption" data-i18n="act6.caption"></div>
+  </section>
 
-<!-- ============================================================ -->
-<!-- ACT 7                                                        -->
-<!-- ============================================================ -->
-<section class="act act--finale" id="act-7">
-  <div class="act__intro">
-    <p class="act__num" data-i18n="act7.num">Act 7 &middot; Finale</p>
-    <h2 class="act__title" data-i18n="act7.title"></h2>
-    <p class="act__lede" data-i18n="act7.lede"></p>
-  </div>
-  <div class="rcv-simulator" id="rcv-simulator"></div>
-  <div class="act__caption" data-i18n="act7.caption"></div>
-  <div class="act__epilogue">
-    <h3 data-i18n="act7.epilogue.title"></h3>
-    <ul>
-      <li data-i18n="act7.epilogue.cambridge"></li>
-      <li data-i18n="act7.epilogue.eastpointe"></li>
-      <li data-i18n="act7.epilogue.portland"></li>
-    </ul>
-  </div>
-</section>
+  <!-- ============================================================ -->
+  <!-- ACT 7                                                        -->
+  <!-- ============================================================ -->
+  <section class="act act--finale" id="act-7">
+    <div class="act__intro">
+      <p class="act__num" data-i18n="act7.num">Act 7 &middot; Finale</p>
+      <h2 class="act__title" data-i18n="act7.title"></h2>
+      <p class="act__lede" data-i18n="act7.lede"></p>
+    </div>
+    <div class="rcv-simulator" id="rcv-simulator"></div>
+    <div class="act__caption" data-i18n="act7.caption"></div>
+    <div class="act__epilogue">
+      <h3 data-i18n="act7.epilogue.title"></h3>
+      <ul>
+        <li data-i18n="act7.epilogue.cambridge"></li>
+        <li data-i18n="act7.epilogue.eastpointe"></li>
+        <li data-i18n="act7.epilogue.portland"></li>
+      </ul>
+    </div>
+  </section>
 
-<!-- ============================================================ -->
-<!-- FOOTER                                                       -->
-<!-- ============================================================ -->
-<footer class="site-footer">
-  <div class="site-footer__inner">
-    <p class="site-footer__credit" data-i18n="footer.credit"></p>
-    <p class="site-footer__sources" data-i18n="footer.sources"></p>
-    <p class="site-footer__caveat" data-i18n="footer.caveat"></p>
-  </div>
-</footer>
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                       -->
+  <!-- ============================================================ -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__credit" data-i18n="footer.credit"></p>
+      <p class="site-footer__sources" data-i18n="footer.sources"></p>
+      <p class="site-footer__caveat" data-i18n="footer.caveat"></p>
+    </div>
+  </footer>
 
-<button type="button" class="back-to-top" data-i18n="ui.top">Back to top</button>
+  <button type="button" class="back-to-top" data-i18n="ui.top">Back to top</button>
 
 </body>
+
 </html>
