@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+._*
+
+# editor
+.vscode/
+.idea/
+*.swp
+
+# build / temp
+node_modules/
+dist/
+.cache/
+*.log
+
+# screenshots / scratch
+/tmp-shots/
+*.pdf.local
